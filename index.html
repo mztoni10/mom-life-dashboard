@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>Mom Life Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f4ef;
+      color: #333;
+      margin: 0;
+    }
+
+    header {
+      background-color: #526b55;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    nav {
+      background-color: #e5dac7;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #333;
+      margin: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    section {
+      background-color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px #ddd;
+    }
+
+    h2 {
+      color: #526b55;
+    }
+
+    button {
+      background-color: #526b55;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    input {
+      padding: 10px;
+      margin: 5px 0;
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mom Life Dashboard</h1>
+    <p>Balancing family, school, and personal goals</p>
+  </header>
+
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#family">Family</a>
+    <a href="#meals">Meals</a>
+    <a href="#goals">Goals</a>
+  </nav>
+
+  <main>
+    <section id="dashboard">
+      <h2>Welcome to My Dashboard</h2>
+      <p>
+        This website helps me stay organized
+        while managing my family, college
+        assignments, household responsibilities,
+        and personal goals.
+      </p>
+    </section>
+
+    <section id="tasks">
+      <h2>My To-Do List</h2>
+      <input type="text" id="newTask"
+             placeholder="Enter a task">
+      <button onclick="addTask()">Add Task</button>
+      <ul id="taskList"></ul>
+    </section>
+
+    <section id="family">
+      <h2>Family Schedule</h2>
+      <ul>
+        <li>School and homework</li>
+        <li>Baby's daily routine</li>
+        <li>Family appointments</li>
+        <li>After-school activities</li>
+        <li>Family time</li>
+      </ul>
+    </section>
+
+    <section id="meals">
+      <h2>Meal Planning</h2>
+      <p>Plan meals and keep track of dinner ideas.</p>
+      <input type="text" id="newMeal"
+             placeholder="Enter a meal">
+      <button onclick="addMeal()">Add Meal</button>
+      <ul id="mealList"></ul>
+    </section>
+
+    <section id="goals">
+      <h2>My Personal Goals</h2>
+      <ul>
+        <li>Stay on top of college assignments</li>
+        <li>Continue working toward my degree</li>
+        <li>Maintain a balanced family routine</li>
+        <li>Make time for personal growth</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mom Life Dashboard | CIS 110 Project</p>
+  </footer>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById("newTask");
+      const task = input.value.trim();
+
+      if (task !== "") {
+        const item = document.createElement("li");
+        item.textContent = task + " ";
+
+        const done = document.createElement("button");
+        done.textContent = "Done";
+        done.onclick = function() {
+          item.style.textDecoration = "line-through";
+        };
+
+        item.appendChild(done);
+        document.getElementById("taskList")
+          .appendChild(item);
+
+        input.value = "";
+      }
+    }
+
+    function addMeal() {
+      const input = document.getElementById("newMeal");
+      const meal = input.value.trim();
+
+      if (meal !== "") {
+        const item = document.createElement("li");
+        item.textContent = meal;
+
+        document.getElementById("mealList")
+          .appendChild(item);
+
+        input.value = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
