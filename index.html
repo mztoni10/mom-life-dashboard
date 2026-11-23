@@ -163,7 +163,7 @@
         item.appendChild(done);
         document.getElementById("taskList")
           .appendChild(item);
-
+localStorage.setItem("tasks", document.getElementByld("taskList").innerHTML);
         input.value = "";
       }
     }
@@ -178,10 +178,18 @@
 
         document.getElementById("mealList")
           .appendChild(item);
+        localStorage.setItem("meals", document.getElementByld("mealList").innerHTML);
 
         input.value = "";
       }
     }
+window.onload = function() {
+  document.getElementById("taskList").innerHTML =
+    localStorage.getItem("tasks") || "";
+
+  document.getElementById("mealList").innerHTML =
+    localStorage.getItem("meals") || "";
+};
   </script>
 
 </body>
