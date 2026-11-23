@@ -163,7 +163,7 @@
         item.appendChild(done);
         document.getElementById("taskList")
           .appendChild(item);
-localStorage.setItem("tasks", document.getElementByld("taskList").innerHTML);
+localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
         input.value = "";
       }
     }
