@@ -104,6 +104,7 @@
 
     <section id="tasks">
       <h2>My To-Do List</h2>
+      <p id="taskProgress">Tasks completed: 0 of 0 (0%)</p>
       <input type="text" id="newTask"
              placeholder="Enter a task">
       <button onclick="addTask()">Add Task</button>
@@ -170,15 +171,19 @@ item.appendChild(remove);
           .appendChild(item);
 localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
         input.value = "";
+        updateProgress();
       }
     }
 function completeTask(button) {
     button.parentElement.style.textDecoration = "line-through";
     localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
-}
-    function deleteTask(button) {
+
+updateProgress();}
+   function deleteTask(button) {
     button.parentElement.remove();
-localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);}
+    localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
+    updateProgress();
+}
     function addMeal() {
       const input = document.getElementById("newMeal");
       const meal = input.value.trim();
@@ -239,8 +244,24 @@ function deleteMeal(button) {
         item.appendChild(remove);
 
     });
-
+updateProgress();
 };
+    function updateProgress() {
+    const tasks = document.querySelectorAll("#taskList li");
+    let completed = 0;
+
+    tasks.forEach(function(task) {
+        if (task.style.textDecoration === "line-through") {
+            completed++;
+        }
+    });
+
+    const total = tasks.length;
+    const percent = total === 0 ? 0 : Math.round(completed / total * 100);
+
+    document.getElementById("taskProgress").textContent =
+        "Tasks completed: " + completed + " of " + total + " (" + percent + "%)";
+}
   </script>
 
 </body>
