@@ -156,18 +156,29 @@
 
         const done = document.createElement("button");
         done.textContent = "Done";
-        done.onclick = function() {
-          item.style.textDecoration = "line-through";
-        };
+        done.setAttribute("onclick", "completeTask(this)");
 
         item.appendChild(done);
+        const remove = document.createElement("button");
+
+remove.textContent = "Delete";
+
+remove.setAttribute("onclick", "deleteTask(this)");
+
+item.appendChild(remove);
         document.getElementById("taskList")
           .appendChild(item);
 localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
         input.value = "";
       }
     }
-
+function completeTask(button) {
+    button.parentElement.style.textDecoration = "line-through";
+    localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
+}
+    function deleteTask(button) {
+    button.parentElement.remove();
+localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);}
     function addMeal() {
       const input = document.getElementById("newMeal");
       const meal = input.value.trim();
@@ -175,7 +186,10 @@ localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
       if (meal !== "") {
         const item = document.createElement("li");
         item.textContent = meal;
-
+const remove = document.createElement("button");
+remove.textContent = "Delete";
+remove.setAttribute("onclick", "deleteMeal(this)");
+item.appendChild(remove);
         document.getElementById("mealList")
           .appendChild(item);
         localStorage.setItem("meals", document.getElementById("mealList").innerHTML);
@@ -183,12 +197,49 @@ localStorage.setItem("tasks", document.getElementById("taskList").innerHTML);
         input.value = "";
       }
     }
-window.onload = function() {
-  document.getElementById("taskList").innerHTML =
-    localStorage.getItem("tasks") || "";
+function deleteMeal(button) {
+    button.parentElement.remove();
+    localStorage.setItem("meals", document.getElementById("mealList").innerHTML);
+}
+  window.onload = function() {
 
-  document.getElementById("mealList").innerHTML =
-    localStorage.getItem("meals") || "";
+    document.getElementById("taskList").innerHTML =
+        localStorage.getItem("tasks") || "";
+
+    document.getElementById("mealList").innerHTML =
+        localStorage.getItem("meals") || "";
+
+    document.querySelectorAll("#taskList li").forEach(function(item) {
+
+        item.querySelectorAll("button").forEach(function(button) {
+            button.remove();
+        });
+
+        const done = document.createElement("button");
+        done.textContent = "Done";
+        done.setAttribute("onclick", "completeTask(this)");
+        item.appendChild(done);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.setAttribute("onclick", "deleteTask(this)");
+        item.appendChild(remove);
+
+    });
+
+    document.querySelectorAll("#mealList li").forEach(function(item) {
+
+        item.querySelectorAll("button").forEach(function(button) {
+            button.remove();
+        });
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.setAttribute("onclick", "deleteMeal(this)");
+        item.appendChild(remove);
+
+    });
+
 };
   </script>
 
