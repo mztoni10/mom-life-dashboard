@@ -118,13 +118,17 @@
 
     <section id="family">
       <h2>Family Schedule</h2>
-      <ul>
-        <li>School and homework</li>
-        <li>Baby's daily routine</li>
-        <li>Family appointments</li>
-        <li>After-school activities</li>
-        <li>Family time</li>
-      </ul>
+      <p>Add and manage family activities and appointments.</p>
+
+<input type="text" id="newEvent" placeholder="Enter an activity">
+
+<input type="date" id="eventDate">
+
+<input type="time" id="eventTime">
+
+<button onclick="addEvent()">Add Event</button>
+
+<ul id="eventList"></ul>
     </section>
 
     <section id="meals">
@@ -266,6 +270,42 @@ updateProgress();
     document.getElementById("taskProgress").textContent =
         "Tasks completed: " + completed + " of " + total + " (" + percent + "%)";
 }
+    function addEvent() {
+    const input = document.getElementById("newEvent");
+    const date = document.getElementById("eventDate");
+    const time = document.getElementById("eventTime");
+
+    if (input.value.trim() !== "" && date.value !== "" && time.value !== "") {
+
+        const item = document.createElement("li");
+
+        item.textContent = input.value + " - " + date.value + " at " + time.value + " ";
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.setAttribute("onclick", "deleteEvent(this)");
+        item.appendChild(remove);
+
+        document.getElementById("eventList").appendChild(item);
+
+        saveEvents();
+
+        input.value = "";
+        date.value = "";
+        time.value = "";
+    }
+}
+
+function deleteEvent(button) {
+    button.parentElement.remove();
+    saveEvents();
+}
+
+function saveEvents() {
+    localStorage.setItem("familyEvents", document.getElementById("eventList").innerHTML);
+}
+
+document.getElementById("eventList").innerHTML = localStorage.getItem("familyEvents") || "";
   </script>
 
 </body>
