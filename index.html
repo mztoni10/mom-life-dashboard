@@ -107,6 +107,11 @@
       <p id="taskProgress">Tasks completed: 0 of 0 (0%)</p>
       <input type="text" id="newTask"
              placeholder="Enter a task">
+      <select id="taskPriority">
+    <option value="High">High Priority</option>
+    <option value="Medium" selected>Medium Priority</option>
+    <option value="Low">Low Priority</option>
+</select>
       <button onclick="addTask()">Add Task</button>
       <ul id="taskList"></ul>
     </section>
@@ -150,11 +155,10 @@
     function addTask() {
       const input = document.getElementById("newTask");
       const task = input.value.trim();
-
+const priority = document.getElementById("taskPriority").value;
       if (task !== "") {
         const item = document.createElement("li");
-        item.textContent = task + " ";
-
+        item.textContent = task + " (" + priority + ") ";
         const done = document.createElement("button");
         done.textContent = "Done";
         done.setAttribute("onclick", "completeTask(this)");
