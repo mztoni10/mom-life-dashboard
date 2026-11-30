@@ -22,36 +22,68 @@
     }
 
     nav {
-      background-color: #e5dac7;
-      padding: 15px;
-      text-align: center;
-    }
+    background-color: #354f32;
+    padding: 15px;
+    text-align: center;
+}
 
-    nav a {
-      color: #333;
-      margin: 10px;
-      text-decoration: none;
-      font-weight: bold;
-    }
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+}
+
+nav a:hover {
+    color: #e5dac7;
+}
 
     main {
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-    }
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#dashboard {
+    grid-column: 1 / -1;
+}
 
     section {
-      background-color: white;
-      padding: 20px;
-      margin-bottom: 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 5px #ddd;
+    background-color: #fffdf8;
+    padding: 20px;
+    margin-bottom: 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px #ddd;
+    min-width: 0;
+}
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
     }
-
+}
     h2 {
-      color: #526b55;
-    }
+    background-color: #354f32;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 0;
+}
+#dashboard {
+    background-color: #e5dac7;
+    text-align: center;
+}
 
+#dashboard h2 {
+    background-color: transparent;
+    color: #354f32;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 32px;
+}
     button {
       background-color: #526b55;
       color: white;
@@ -59,6 +91,7 @@
       padding: 10px 15px;
       border-radius: 5px;
       cursor: pointer;
+      margin-left: 5px;
     }
 
     input {
@@ -79,21 +112,21 @@
 <body>
 
   <header>
-    <h1>Mom Life Dashboard</h1>
+    <h1>Mom Life Dashboard ♡</h1>
     <p>Balancing family, school, and personal goals</p>
   </header>
 
-  <nav>
-    <a href="#dashboard">Dashboard</a>
-    <a href="#tasks">Tasks</a>
-    <a href="#family">Family</a>
-    <a href="#meals">Meals</a>
-    <a href="#goals">Goals</a>
-  </nav>
+<nav>
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#tasks">☑️ Tasks</a>
+    <a href="#family">📅 Family</a>
+    <a href="#meals">🍴 Meals</a>
+    <a href="#goals">🎯 Goals</a>
+</nav>
 
   <main>
     <section id="dashboard">
-      <h2>Welcome to My Dashboard</h2>
+      <h2>Welcome to My Dashboard ♡</h2>
       <p>
         This website helps me stay organized
         while managing my family, college
@@ -103,7 +136,7 @@
     </section>
 
     <section id="tasks">
-      <h2>My To-Do List</h2>
+      <h2>☑️ My To-Do List</h2>
       <p id="taskProgress">Tasks completed: 0 of 0 (0%)</p>
       <progress id="progressBar" value="0" max="100" style="width: 100%; accent-color: #668566;"></progress>
       <input type="text" id="newTask"
@@ -118,7 +151,7 @@
     </section>
 
     <section id="family">
-      <h2>Family Schedule</h2>
+      <h2>📅 Family Schedule</h2>
       <p>Add and manage family activities and appointments.</p>
 
 <input type="text" id="newEvent" placeholder="Enter an activity">
@@ -133,7 +166,7 @@
     </section>
 
     <section id="meals">
-      <h2>Meal Planning</h2>
+      <h2>🍴 Meal Planning</h2>
       <p>Plan meals and keep track of dinner ideas.</p>
       <input type="text" id="newMeal"
              placeholder="Enter a meal">
@@ -142,7 +175,7 @@
     </section>
 
     <section id="goals">
-      <h2>My Personal Goals</h2>
+      <h2>🎯 My Personal Goals</h2>
       <ul>
         <li>Stay on top of college assignments</li>
         <li>Continue working toward my degree</li>
